@@ -228,7 +228,7 @@
     <h2 id="about-h">About</h2>
     <div class="col">
       <p class="about-big">I finished a Master of Data Science at Swinburne in 2026, after a Bachelor of ICT there. Before that I built casino game features at Glis Games and taught kids to code.</p>
-      <p>My work tends to sit where these meet: statistical models and machine learning on messy real-world data, full-stack web apps that take security and testing seriously, and Unity games that run their simulations on the GPU. Teaching 5 to 15 year olds taught me to explain technical ideas plainly, and I still try to.</p>
+      <p>My work tends to sit where these meet: statistical models and machine learning on messy real-world data, full-stack web apps that take security and testing seriously, and games, six so far on itch.io, including Unity simulations that run on the GPU. Teaching 5 to 15 year olds taught me to explain technical ideas plainly, and I still try to.</p>
       <p>Away from the keyboard I play chess, piano and D&amp;D. I speak English and Vietnamese.</p>
     </div>
   </section>
@@ -273,24 +273,49 @@
           <div class="meta"><span class="tags" data-tags></span><span>Excel, Python, Power BI</span></div>
           <p>Cleaned and merged AIHW health datasets, used linear regression to find the main risk factors for musculoskeletal conditions, and built Power BI dashboards to share the trends with a general audience.</p>
         </li>
+        <li class="project" data-teams="data">
+          <h3>GridSight: electricity market forecasting (design)</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Python, LightGBM, DuckDB, MLflow, Prefect, FastAPI</span></div>
+          <p>A technical design for a platform that forecasts demand, prices and price spikes in Australia's National Electricity Market from public data, and judges itself against AEMO's own pre-dispatch forecasts. It covers a five-minute data pipeline with data-quality and leakage checks, walk-forward model validation, and a battery dispatch optimiser that turns forecast accuracy into revenue.</p>
+          <p>This is a design document so far. Nothing is built yet.</p>
+        </li>
+        <li class="project" data-teams="games">
+          <h3>Chess Battlefield</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Windows, paid release with a free demo</span></div>
+          <p>A chess roguelike where taking a piece isn't automatic: every capture becomes a real-time battle between pixel soldiers, fought on the terrain of the square being attacked. Pieces that guard the square join in as supporters, and fog of war hides enemy boosts until you get close.</p>
+          <p>There are 21 terrains, from forests and swamps to volcanoes and temples, each with its own penalties and bonuses, and 221 boosts to upgrade your army with after every win.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/chess-battlefield">Try the demo on itch.io</a>
+        </li>
         <li class="project" data-teams="games">
           <h3>Swarm Code</h3>
           <div class="meta"><span class="tags" data-tags></span><span>Unity, C#, HLSL compute shaders</span></div>
           <p>A flocking sandbox where you program teams of boids with a block-based rule editor, then watch them move, collide and fight. The whole simulation runs on the GPU, with player rules compiled to bytecode: 100,000 boids take 3.4 ms per step on a GTX 1050 Ti laptop.</p>
           <p>GPU results are checked against a C# reference interpreter in automated tests and an in-game self test.</p>
-          <a class="link" href="https://tbotgamesstudio.itch.io/">Play on itch.io</a>
+          <a class="link" href="https://tbotgamesstudio.itch.io/swarm-code">Try the demo on itch.io</a>
         </li>
         <li class="project" data-teams="games">
           <h3>Colony Code</h3>
           <div class="meta"><span class="tags" data-tags></span><span>Unity, C#, HLSL compute shaders</span></div>
-          <p>A multi-team cellular automaton where you write the rules with Scratch-style blocks, on boards designed for up to 10,000 by 10,000 cells. The rule compiler uses integer-only maths so the results are identical on every graphics card.</p>
-          <a class="link" href="https://tbotgamesstudio.itch.io/">Play on itch.io</a>
+          <p>A multi-team cellular automaton where you write the rules with Scratch-style blocks, on boards designed for up to 10,000 by 10,000 cells, with a statistics page for watching the data. The rule compiler uses integer-only maths so the results are identical on every graphics card.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/colony-code">Try the demo on itch.io</a>
         </li>
         <li class="project" data-teams="games">
           <h3>Tank Game</h3>
           <div class="meta"><span class="tags" data-tags></span><span>Ruby, C#, Unity 6, Python</span></div>
-          <p>A top-down tank shooter I first wrote in Ruby for university, then ported line for line to Unity through a small compatibility layer. Both versions ran the same scripted inputs and random seeds, and their logs were compared to prove they behave identically. It ships for Windows and the browser.</p>
-          <a class="link" href="https://tbotgamesstudio.itch.io/">Play on itch.io</a>
+          <p>A top-down tank shooter I first wrote in Ruby for university, then ported line for line to Unity through a small compatibility layer. Both versions ran the same scripted inputs and random seeds, and their logs were compared to prove they behave identically. All of the pixel art is hand-drawn, and it ships for Windows and the browser.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/unitytankgame">Play on itch.io</a>
+        </li>
+        <li class="project" data-teams="games">
+          <h3>ByteBrawl</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Unity</span></div>
+          <p>A small online 2D pixel top-down arcade shooter, made to learn how online games are built.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/bytebrawl">Download on itch.io</a>
+        </li>
+        <li class="project" data-teams="games">
+          <h3>ParticleInteraction</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Windows</span></div>
+          <p>A 2D particle-life sandbox simulation.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/particleinteraction">Get it on itch.io</a>
         </li>
       </ul>
     </div>
@@ -335,7 +360,7 @@
         <div><dt>Analysis and BI</dt><dd>Power BI, Tableau, Excel, KNIME, exploratory analysis, chi-square tests</dd></div>
         <div><dt>Web and backend</dt><dd>React, Next.js, Node.js, Fastify, PostgreSQL, Supabase, Tailwind CSS, REST and OpenAPI</dd></div>
         <div><dt>Testing and DevOps</dt><dd>Vitest, Playwright, Testcontainers, GitHub Actions, Docker</dd></div>
-        <div><dt>Games and graphics</dt><dd>Unity, Unreal Engine, Godot, HLSL compute shaders, WebGL</dd></div>
+        <div><dt>Games and graphics</dt><dd>Unity, Unreal Engine, Godot, HLSL compute shaders, WebGL, hand-drawn pixel art</dd></div>
         <div><dt>Big data and cloud</dt><dd>Hadoop, Hive, Kafka, AWS, Azure, Oracle Cloud</dd></div>
       </dl>
     </div>
