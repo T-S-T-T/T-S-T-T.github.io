@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tung Son Tran: data, software and games</title>
+<meta name="description" content="Tung Son Tran is a Melbourne-based developer working across data science, full-stack software and game development.">
+<meta property="og:title" content="Tung Son Tran">
+<meta property="og:description" content="Data science, full-stack software and game development in Melbourne.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://t-s-t-t.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M28 16 6 6l5 10-5 10z' fill='%232F5BD3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF0F3;
+    --ink: #172131;
+    --muted: #566174;
+    --rule: #C9D0D9;
+    --data: #13856A;
+    --software: #2F5BD3;
+    --games: #B57C00;
+    --games-text: #8A5E00;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Schibsted Grotesk", system-ui, sans-serif;
+    --measure: 38rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--software); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 10; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: end;
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+    overflow: hidden;
+  }
+  #flock { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero-text { position: relative; max-width: 46rem; padding-bottom: clamp(2.5rem, 8vh, 5rem); }
+  .hero h1 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 75, "opsz" 96;
+    font-weight: 750;
+    font-size: clamp(3.5rem, 13vw, 10.5rem);
+    line-height: .9;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.75rem;
+  }
+  .hero h1 span { display: block; }
+  .lede {
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    line-height: 1.35;
+    max-width: 32rem;
+    margin: 0;
+  }
+  .roles { display: inline; }
+  .role {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0 .1em;
+    cursor: pointer;
+    border-bottom: 3px solid var(--c);
+    transition: background-color .2s, color .2s;
+  }
+  .role[data-team="data"] { --c: var(--data); }
+  .role[data-team="software"] { --c: var(--software); }
+  .role[data-team="games"] { --c: var(--games); }
+  .role:hover { background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .role[aria-pressed="true"] { background: var(--c); color: #fff; }
+  .hint { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
+  .flock-note {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: clamp(1.25rem, 3vw, 2rem);
+    max-width: 19rem;
+    margin: 0;
+    font-size: .8125rem;
+    line-height: 1.45;
+    color: var(--muted);
+    text-align: right;
+  }
+  @media (max-width: 720px) {
+    .flock-note { position: relative; right: auto; bottom: auto; text-align: left; margin-top: -1.5rem; }
+    .hero { align-items: end; }
+  }
+
+  /* Content */
+  main { padding: 0 clamp(1.25rem, 4vw, 3.5rem) 4rem; }
+  section {
+    display: grid;
+    grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+    gap: 1rem 3rem;
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  section > h2 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 85, "opsz" 48;
+    font-weight: 650;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .col { max-width: 46rem; }
+  @media (max-width: 760px) {
+    section { grid-template-columns: 1fr; padding: 3rem 0; }
+  }
+  .col > p { max-width: var(--measure); margin: 0 0 1em; }
+  .col > p:last-child { margin-bottom: 0; }
+  .about-big {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 90, "opsz" 36;
+    font-weight: 500;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.3;
+  }
+  .col > p.about-big { max-width: 40rem; }
+
+  /* Projects */
+  .filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+  .filter button {
+    font: 500 .9375rem/1 var(--body);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: .55rem .95rem;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: .45rem;
+  }
+  .filter button:hover { border-color: var(--ink); }
+  .filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .project-list { list-style: none; margin: 0; padding: 0; }
+  .project {
+    padding: 1.5rem 0 1.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .project:first-child { padding-top: 0; }
+  .project[hidden] { display: none; }
+  .project h3 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 90, "opsz" 28;
+    font-weight: 650;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 .3rem;
+  }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; font-size: .875rem; color: var(--muted); margin: 0 0 .65rem; }
+  .tags { display: inline-flex; gap: .7rem; }
+  .tag { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; }
+  .tag.data { color: var(--data); }
+  .tag.software { color: var(--software); }
+  .tag.games { color: var(--games-text); }
+  .glyph { width: .8em; height: .8em; flex: none; }
+  .glyph path { fill: currentColor; }
+  .project p { margin: 0 0 .5rem; max-width: var(--measure); }
+  .project .link { font-weight: 600; font-size: .9375rem; }
+
+  /* Experience */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .job { display: grid; grid-template-columns: 7.5rem 1fr; gap: .25rem 1.5rem; padding-bottom: 2rem; }
+  .job:last-child { padding-bottom: 0; }
+  .years { color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .2rem; }
+  .job h3 { font-family: var(--display); font-variation-settings: "wdth" 90; font-weight: 650; font-size: 1.25rem; margin: 0; line-height: 1.3; }
+  .job h3 .org { font-weight: 450; color: var(--muted); }
+  .job ul { margin: .5rem 0 0; padding-left: 1.1rem; max-width: var(--measure); }
+  .job li { margin-bottom: .3rem; }
+  @media (max-width: 520px) { .job { grid-template-columns: 1fr; } }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2.5rem; margin: 0; }
+  .skills dt { font-weight: 650; margin-bottom: .3rem; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  /* Contact */
+  .email {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 80, "opsz" 72;
+    font-weight: 650;
+    font-size: clamp(1.75rem, 5.5vw, 3.5rem);
+    line-height: 1.05;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  .elsewhere { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-weight: 600; }
+  footer { padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 3rem; color: var(--muted); font-size: .875rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="hero">
+  <canvas id="flock" aria-hidden="true"></canvas>
+  <div class="hero-text" id="hero-text">
+    <h1><span>Tung</span><span>Son Tran</span></h1>
+    <p class="lede">I work across
+      <span class="roles"><button class="role" data-team="data" aria-pressed="false">data</button>,
+      <button class="role" data-team="software" aria-pressed="false">software</button> and
+      <button class="role" data-team="games" aria-pressed="false">games</button></span>,
+      from Melbourne.</p>
+    <p class="hint">Pick one to see the matching projects.</p>
+  </div>
+  <p class="flock-note">The flock is a small JavaScript cousin of Swarm Code, a GPU flocking game I built in Unity. Move your pointer through it.</p>
+</header>
+
+<main>
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="col">
+      <p class="about-big">I finished a Master of Data Science at Swinburne in 2026, after a Bachelor of ICT there. Before that I built casino game features at Glis Games and taught kids to code.</p>
+      <p>My work tends to sit where these meet: statistical models and machine learning on messy real-world data, full-stack web apps that take security and testing seriously, and Unity games that run their simulations on the GPU. Teaching 5 to 15 year olds taught me to explain technical ideas plainly, and I still try to.</p>
+      <p>Away from the keyboard I play chess, piano and D&amp;D. I speak English and Vietnamese.</p>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <div class="col">
+      <ul class="filter" aria-label="Filter projects">
+        <li><button data-filter="all" aria-pressed="true">All</button></li>
+        <li><button data-filter="data" aria-pressed="false"><svg class="glyph" viewBox="0 0 10 10" aria-hidden="true" style="color:var(--data)"><path d="M10 5 0 0l2.5 5L0 10z"/></svg>Data</button></li>
+        <li><button data-filter="software" aria-pressed="false"><svg class="glyph" viewBox="0 0 10 10" aria-hidden="true" style="color:var(--software)"><path d="M10 5 0 0l2.5 5L0 10z"/></svg>Software</button></li>
+        <li><button data-filter="games" aria-pressed="false"><svg class="glyph" viewBox="0 0 10 10" aria-hidden="true" style="color:var(--games)"><path d="M10 5 0 0l2.5 5L0 10z"/></svg>Games</button></li>
+      </ul>
+      <p class="sr-status" id="filter-status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+      <ul class="project-list" id="project-list">
+        <li class="project" data-teams="software">
+          <h3>Pulseboard</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>TypeScript, Next.js, Fastify, PostgreSQL, Go, Docker</span></div>
+          <p>A multi-tenant uptime monitoring platform with team dashboards, public status pages, team roles and invite links. Each team's data is kept apart by PostgreSQL row-level security as well as by the API, outgoing checks are protected against SSRF, and check jobs are built to survive crashes without double-counting results.</p>
+          <p>Tested with Vitest, Testcontainers, Playwright and go test, running in a GitHub Actions pipeline. Phase 1 of 6 is complete.</p>
+          <a class="link" href="https://github.com/T-S-T-T/Pulseboard">Code on GitHub</a>
+        </li>
+        <li class="project" data-teams="software data">
+          <h3>Nexgen Portfolio: tax engine and analytics</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>React, Node.js, Supabase, PostgreSQL</span></div>
+          <p>For a full-stack investment portfolio platform, I wrote the tax engine that works out Australian taxable income and capital gains for ATO reporting. I also built three analytics modules: diversity across sectors and countries, ETF look-through exposure, and drawdown risk per holding.</p>
+          <p>I designed the database schema for live Yahoo Finance quotes, daily price history and ETF holdings.</p>
+        </li>
+        <li class="project" data-teams="data">
+          <h3>SNA Toolbox</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Social network analysis, NLP, machine learning</span></div>
+          <p>Turns an organisation's email data into interactive network maps and metrics such as centrality and clustering. NLP, clustering and anomaly detection then point out communication patterns, information silos, key influencers and early signs of burnout.</p>
+        </li>
+        <li class="project" data-teams="data">
+          <h3>Crash severity and hospitalisation</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Statistical modelling</span></div>
+          <p>Tested how road layout, lighting and seatbelt or helmet use affect how bad a crash is and whether people end up in hospital. Chi-square tests and logistic and multinomial regression showed that poor lighting, crashes away from intersections and missing protective gear were all strongly linked to worse outcomes.</p>
+        </li>
+        <li class="project" data-teams="data">
+          <h3>Musculoskeletal condition analysis</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Excel, Python, Power BI</span></div>
+          <p>Cleaned and merged AIHW health datasets, used linear regression to find the main risk factors for musculoskeletal conditions, and built Power BI dashboards to share the trends with a general audience.</p>
+        </li>
+        <li class="project" data-teams="games">
+          <h3>Swarm Code</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Unity, C#, HLSL compute shaders</span></div>
+          <p>A flocking sandbox where you program teams of boids with a block-based rule editor, then watch them move, collide and fight. The whole simulation runs on the GPU, with player rules compiled to bytecode: 100,000 boids take 3.4 ms per step on a GTX 1050 Ti laptop.</p>
+          <p>GPU results are checked against a C# reference interpreter in automated tests and an in-game self test.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/">Play on itch.io</a>
+        </li>
+        <li class="project" data-teams="games">
+          <h3>Colony Code</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Unity, C#, HLSL compute shaders</span></div>
+          <p>A multi-team cellular automaton where you write the rules with Scratch-style blocks, on boards designed for up to 10,000 by 10,000 cells. The rule compiler uses integer-only maths so the results are identical on every graphics card.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/">Play on itch.io</a>
+        </li>
+        <li class="project" data-teams="games">
+          <h3>Tank Game</h3>
+          <div class="meta"><span class="tags" data-tags></span><span>Ruby, C#, Unity 6, Python</span></div>
+          <p>A top-down tank shooter I first wrote in Ruby for university, then ported line for line to Unity through a small compatibility layer. Both versions ran the same scripted inputs and random seeds, and their logs were compared to prove they behave identically. It ships for Windows and the browser.</p>
+          <a class="link" href="https://tbotgamesstudio.itch.io/">Play on itch.io</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <div class="col">
+      <ol class="timeline" reversed>
+        <li class="job">
+          <span class="years">2023 – 2024</span>
+          <div>
+            <h3>Game Developer <span class="org">at Glis Games</span></h3>
+            <ul>
+              <li>Built and maintained casino game features on a proprietary TypeScript engine, including gameplay logic, animation and UI.</li>
+              <li>Connected games to backend APIs for game state, player data and rewards.</li>
+              <li>Worked with designers and artists on the development workflow, cutting game loading time by 20%.</li>
+              <li>Kept games behaving the same across browsers and devices.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <span class="years">2022 – 2023</span>
+          <div>
+            <h3>Programming Teacher <span class="org">at Bright Champs</span></h3>
+            <ul>
+              <li>Taught Scratch, Python, JavaScript and C# to students aged 5 to 15, guiding them through games, animations and small apps.</li>
+              <li>Explained progress and goals to parents in plain language.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <div class="col">
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C#, C++, Java, Go, Ruby, SQL</dd></div>
+        <div><dt>Data and machine learning</dt><dd>PyTorch, scikit-learn, NumPy, regression, clustering, NLP, anomaly detection, reinforcement learning</dd></div>
+        <div><dt>Analysis and BI</dt><dd>Power BI, Tableau, Excel, KNIME, exploratory analysis, chi-square tests</dd></div>
+        <div><dt>Web and backend</dt><dd>React, Next.js, Node.js, Fastify, PostgreSQL, Supabase, Tailwind CSS, REST and OpenAPI</dd></div>
+        <div><dt>Testing and DevOps</dt><dd>Vitest, Playwright, Testcontainers, GitHub Actions, Docker</dd></div>
+        <div><dt>Games and graphics</dt><dd>Unity, Unreal Engine, Godot, HLSL compute shaders, WebGL</dd></div>
+        <div><dt>Big data and cloud</dt><dd>Hadoop, Hive, Kafka, AWS, Azure, Oracle Cloud</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="education-h">
+    <h2 id="education-h">Education</h2>
+    <div class="col">
+      <ol class="timeline" reversed>
+        <li class="job">
+          <span class="years">2024 – 2026</span>
+          <div><h3>Master of Data Science <span class="org">at Swinburne University of Technology</span></h3></div>
+        </li>
+        <li class="job">
+          <span class="years">2021 – 2023</span>
+          <div><h3>Bachelor of ICT <span class="org">at Swinburne University of Technology</span></h3></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <div class="col">
+      <p>I'm open to data, software and game development roles in Melbourne. Email is the quickest way to reach me.</p>
+      <a class="email" href="mailto:tungtincan@gmail.com">tungtincan@gmail.com</a>
+      <ul class="elsewhere">
+        <li><a href="https://www.linkedin.com/in/tungtran357/">LinkedIn</a></li>
+        <li><a href="https://github.com/T-S-T-T">GitHub</a></li>
+        <li><a href="https://tbotgamesstudio.itch.io/">Games on itch.io</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year">2026</span> Tung Son Tran</footer>
+
+<script>
+(() => {
+  const TEAMS = ['data', 'software', 'games'];
+  const COLORS = { data: '#13856A', software: '#2F5BD3', games: '#B57C00' };
+  const LABELS = { data: 'Data', software: 'Software', games: 'Games' };
+  const glyph = '<svg class="glyph" viewBox="0 0 10 10" aria-hidden="true"><path d="M10 5 0 0l2.5 5L0 10z"/></svg>';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Discipline tags on each project
+  document.querySelectorAll('.project').forEach(p => {
+    const host = p.querySelector('[data-tags]');
+    host.innerHTML = p.dataset.teams.split(' ')
+      .map(t => `<span class="tag ${t}">${glyph}${LABELS[t]}</span>`).join('');
+  });
+
+  // ---------- Filtering (shared by hero words, filter buttons and URL hash) ----------
+  let focus = null;
+  const projects = [...document.querySelectorAll('.project')];
+  const filterBtns = [...document.querySelectorAll('.filter button')];
+  const roleBtns = [...document.querySelectorAll('.role')];
+  const status = document.getElementById('filter-status');
+
+  function setFocus(team, { fromHash = false } = {}) {
+    focus = TEAMS.includes(team) ? team : null;
+    projects.forEach(p => { p.hidden = focus ? !p.dataset.teams.split(' ').includes(focus) : false; });
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.filter === 'all' && !focus) || b.dataset.filter === focus)));
+    roleBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.team === focus)));
+    const n = projects.filter(p => !p.hidden).length;
+    status.textContent = focus ? `Showing ${n} ${LABELS[focus].toLowerCase()} projects` : `Showing all ${n} projects`;
+    if (!fromHash) history.replaceState(null, '', focus ? '#' + focus : location.pathname + location.search);
+  }
+
+  roleBtns.forEach(b => b.addEventListener('click', () => setFocus(focus === b.dataset.team ? null : b.dataset.team)));
+  filterBtns.forEach(b => b.addEventListener('click', () => setFocus(b.dataset.filter)));
+  const fromHash = () => { const h = location.hash.slice(1); if (TEAMS.includes(h)) setFocus(h, { fromHash: true }); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // ---------- Flock ----------
+  const canvas = document.getElementById('flock');
+  const ctx = canvas.getContext('2d');
+  const textEl = document.getElementById('hero-text');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, boids = [], obstacles = [];
+  const noteEl = document.querySelector('.flock-note');
+  const pointer = { x: -1e4, y: -1e4 };
+  const R = 42, SEP = 15, MAX = 1.55, MIN = 0.7;
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    obstacles = [textEl, noteEl].map(el => {
+      const t = el.getBoundingClientRect();
+      return { x0: t.left - r.left - 18, y0: t.top - r.top - 18, x1: t.right - r.left + 18, y1: t.bottom - r.top + 10 };
+    });
+    const target = Math.round(Math.min(420, Math.max(120, W * H / 3600)));
+    while (boids.length < target) boids.push(spawn());
+    boids.length = target;
+  }
+
+  function spawn() {
+    let x, y, tries = 0;
+    do { x = Math.random() * W; y = Math.random() * H; tries++; }
+    while (tries < 20 && obstacles.some(o => x > o.x0 && x < o.x1 && y > o.y0 && y < o.y1));
+    const a = Math.random() * Math.PI * 2;
+    return { x, y, vx: Math.cos(a), vy: Math.sin(a), t: TEAMS[Math.floor(Math.random() * 3)], a: 1 };
+  }
+
+  function step() {
+    const cell = R, cols = Math.ceil(W / cell) + 1, grid = new Map();
+    for (const b of boids) {
+      const k = Math.floor(b.x / cell) + Math.floor(b.y / cell) * cols;
+      (grid.get(k) || grid.set(k, []).get(k)).push(b);
+    }
+    for (const b of boids) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      const gx = Math.floor(b.x / cell), gy = Math.floor(b.y / cell);
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+        const list = grid.get(gx + i + (gy + j) * cols); if (!list) continue;
+        for (const o of list) {
+          if (o === b) continue;
+          const dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 > R * R) continue;
+          if (d2 < SEP * SEP && d2 > 0) { const d = Math.sqrt(d2); sx -= dx / d; sy -= dy / d; }
+          if (o.t === b.t) { ax += o.vx; ay += o.vy; cx += o.x; cy += o.y; n++; }
+        }
+      }
+      if (n) {
+        b.vx += (ax / n - b.vx) * 0.05 + (cx / n - b.x) * 0.0009;
+        b.vy += (ay / n - b.vy) * 0.05 + (cy / n - b.y) * 0.0009;
+      }
+      b.vx += sx * 0.06; b.vy += sy * 0.06;
+
+      // Keep clear of the text
+      for (const o of obstacles) if (b.x > o.x0 - 30 && b.x < o.x1 + 30 && b.y > o.y0 - 30 && b.y < o.y1 + 30) {
+        const dl = b.x - (o.x0 - 30), dr = o.x1 + 30 - b.x, dt = b.y - (o.y0 - 30), db = o.y1 + 30 - b.y;
+        const m = Math.min(dl, dr, dt, db), f = 0.12;
+        if (m === dl) b.vx -= f; else if (m === dr) b.vx += f; else if (m === dt) b.vy -= f; else b.vy += f;
+      }
+      // Pointer pushes boids away
+      const px = b.x - pointer.x, py = b.y - pointer.y, pd2 = px * px + py * py;
+      if (pd2 < 110 * 110 && pd2 > 1) { const pd = Math.sqrt(pd2), f = (1 - pd / 110) * 0.5; b.vx += px / pd * f; b.vy += py / pd * f; }
+
+      const s = Math.hypot(b.vx, b.vy) || 1;
+      const ns = Math.max(MIN, Math.min(MAX, s));
+      b.vx = b.vx / s * ns; b.vy = b.vy / s * ns;
+      b.x += b.vx; b.y += b.vy;
+      if (b.x < -10) b.x += W + 20; else if (b.x > W + 10) b.x -= W + 20;
+      if (b.y < -10) b.y += H + 20; else if (b.y > H + 10) b.y -= H + 20;
+      const want = !focus || focus === b.t ? 1 : 0.14;
+      b.a += (want - b.a) * 0.08;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const t of TEAMS) {
+      ctx.fillStyle = COLORS[t];
+      const big = focus === t ? 1.35 : 1;
+      for (const b of boids) {
+        if (b.t !== t) continue;
+        const s = Math.hypot(b.vx, b.vy) || 1, ux = b.vx / s, uy = b.vy / s, L = 6.5 * big, Wd = 2.6 * big;
+        ctx.globalAlpha = b.a * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(b.x + ux * L, b.y + uy * L);
+        ctx.lineTo(b.x - ux * L * 0.6 - uy * Wd, b.y - uy * L * 0.6 + ux * Wd);
+        ctx.lineTo(b.x - ux * L * 0.25, b.y - uy * L * 0.25);
+        ctx.lineTo(b.x - ux * L * 0.6 + uy * Wd, b.y - uy * L * 0.6 - ux * Wd);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let running = false, visible = true;
+  function loop() { if (!running) return; step(); draw(); requestAnimationFrame(loop); }
+  function update() {
+    const should = visible && !document.hidden && !reduced;
+    if (should && !running) { running = true; requestAnimationFrame(loop); }
+    if (!should) running = false;
+  }
+
+  resize();
+  if (reduced) {
+    for (let i = 0; i < 240; i++) step();
+    draw();
+    // Without motion, still show the focus change on click
+    const redraw = () => { boids.forEach(b => b.a = !focus || focus === b.t ? 1 : 0.14); draw(); };
+    document.addEventListener('click', () => setTimeout(redraw, 0));
+    window.addEventListener('hashchange', redraw);
+  }
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; update(); }).observe(canvas);
+  document.addEventListener('visibilitychange', update);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduced) draw(); }, 120); });
+  const hero = canvas.parentElement;
+  hero.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
+  document.fonts && document.fonts.ready.then(() => { resize(); if (reduced) draw(); });
+  update();
+})();
+</script>
+</body>
+</html>
